@@ -5,4 +5,4 @@ Laman statik satu halaman, tiada build. Buka `index.html` atau upload folder ini
 - Harga: bahagian `id="paper"`.
 - Jenis signboard: senarai `P`. Kapsyen galeri: senarai `G`.
 - **Gambar contoh sementara**: `assets/contoh/` diambil dari signboardexpert.com (NMK Maju Resources). Ganti dengan gambar projek Sohho guna nama fail yang sama, kemudian buang baris `class="note"`.
-- Selepas ada domain: jadikan `og:image` alamat penuh (`https://domain/assets/og.jpg`) supaya preview WhatsApp/Facebook keluar.
+- Bila tukar domain: kemas kini alamat `og:image` dalam `index.html`.
