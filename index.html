@@ -39,6 +39,7 @@ h3{font:400 24px/1.1 var(--big)}
 .band{position:relative;padding:clamp(72px,8vw,112px) max(5vw,16px) clamp(56px,7vw,96px)}
 .in{max-width:1160px;margin:auto}
 .mid{text-align:center}
+.mid .pen{margin-bottom:12px}#order .pen{margin-bottom:8px}
 .mid>p{max-width:56ch;margin:14px auto 0}
 /* renda beralun: warna bahagian sebelumnya */
 .band::before{content:"";position:absolute;inset:-1px 0 auto;height:26px;background:radial-gradient(circle at 50% 0,var(--from) 24px,#0000 25px) 50% 0/50px 26px repeat-x;z-index:2}
@@ -316,8 +317,10 @@ document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.tar
 
 /* lukis signboard dalam kotak x,y,w,h */
 const F='font-family="Lilita One,Impact,sans-serif" text-anchor="middle"';
+const cv=document.createElement('canvas').getContext('2d');
+const tw=t=>{cv.font='100px "Lilita One",Impact,sans-serif';return Math.max(cv.measureText(t).width/100,t.length*.5,2)}; // lebar sebenar teks
 function sign(kind,name,x,y,w,h){
-  const s=Math.min(h*.66,(w-44)/Math.max(name.length*.53,2)),cx=x+w/2,cy=y+h/2+s*.35,n=esc(name);
+  const s=Math.min(h*.66,(w-48)/tw(name)),cx=x+w/2,cy=y+h/2+s*.35,n=esc(name);
   const t=(a,dx=0,dy=0)=>`<text ${F} x="${cx+dx}" y="${cy+dy}" font-size="${s}" ${a}>${n}</text>`;
   const box=(f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="#2a1015" stroke-width="5" ${e}/>`;
   if(kind=='lightbox')return `<rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+28}" rx="24" fill="#fff6bf" opacity=".5"/>`+box('#fffdf0')+`<rect x="${x+9}" y="${y+9}" width="${w-18}" height="${h-18}" rx="6" fill="none" stroke="#e8242b" stroke-width="5"/>`+t('fill="#e8242b"');
@@ -349,7 +352,7 @@ const P=[
 ];
 P.forEach((p,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=p[2];d.onclick=()=>go(i);$('deck').append(d)});
 const cards=[...document.querySelectorAll('.card')];let at=0;
-function go(i){at=(i+P.length)%P.length;cards.forEach((c,j)=>{let o=(j-at+P.length)%P.length;if(o>2)o-=P.length;const a=Math.abs(o);c.style.transform=`translateX(${o*46}%) scale(${1-a*.2}) rotate(${o*4}deg)`;c.style.zIndex=5-a;c.style.opacity=a>1?0:1;c.style.pointerEvents=a>1?'none':'auto'});
+function go(i){at=(i+P.length)%P.length;cards.forEach((c,j)=>{let o=(j-at+P.length)%P.length;if(o>P.length/2)o-=P.length;const a=Math.abs(o);c.style.transform=`translateX(${o*46}%) scale(${1-a*.2}) rotate(${o*4}deg)`;c.style.zIndex=5-a;c.style.opacity=a>1?0:1;c.style.pointerEvents=a>1?'none':'auto'});
   $('pt').textContent=P[at][0];$('pd').textContent=P[at][1];$('ask').href=wa(`Hi Sohho, saya berminat dengan ${P[at][0].toLowerCase()}. Boleh saya tahu harganya?`)}
 $('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
 let sx=0;$('deck').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('deck').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(at+(d<0?1:-1))});
@@ -375,7 +378,8 @@ $('form').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();if(!v('fn
 
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on'));
 $('nav').onclick=()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded',false)};
-const seen=new IntersectionObserver(e=>$('fab').classList.toggle('off',e[0].isIntersecting));seen.observe($('hero'));
+const vis={},seen=new IntersectionObserver(e=>{e.forEach(x=>vis[x.target.id]=x.isIntersecting);$('fab').classList.toggle('off',Object.values(vis).includes(true))});['hero','paper','form'].forEach(i=>seen.observe($(i)));
+document.fonts?.ready.then(draw);
 draw();go(0);ideas();
 }
 </script>
