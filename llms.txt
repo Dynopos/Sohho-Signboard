@@ -5,7 +5,7 @@
 Sohho Signboard ialah servis signboard SOHHO Advertising & Engineering, beroperasi di bawah Jelira Marketing di Ketereh, Kelantan.
 
 ## Fakta
-- Servis: signboard kedai, signboard huruf timbul, papan iklan
+- Servis: signboard kedai, huruf timbul, signboard LED dan LED backlit, lightbox, billboard, signboard colorbond, huruf dan logo dalam pejabat
 - Kawasan utama: Kota Bharu, Machang, Tanah Merah
 - Liputan: semua jajahan Kelantan, serta Terengganu dan Pahang
 - Harga: ikut ukuran, bahan, jenis lampu dan ketinggian pemasangan; sebut harga di WhatsApp
@@ -14,15 +14,26 @@ Sohho Signboard ialah servis signboard SOHHO Advertising & Engineering, beropera
 - WhatsApp: +60 13-998 1855. Telefon: +60 12-948 8155
 - Alamat: Lot 1985 A, B & C, Jalan Ketereh-Kok Lanas, Kg. Pangkal Kuang, 16450 Ketereh, Kelantan
 
+## Projek
+- Butik Seri Ayu, Jerteh: ceiling panel dan PVC board
+- Mylittle Muslim dan Keedsflix, Kota Bharu: ceiling panel dan PVC board
+- Taska Ceria Cerdas dan DNQ Decor, Kota Bharu: colorbond dan sticker UV
+- Farmasi Arda, Chabang Empat: lightbox
+- Wellness Hub, Kuala Krai: huruf timbul luar dan dalam
+- Unifi: huruf 3D LED atas ACP
+- Suzy Gold & Jewellery: PVC board dengan LED backlight
+- Farmasi Ehsan, Tumpat: huruf timbul berlampu (video proses)
+- Maadah Exclusive: signboard sticker dengan bingkai aluminium (video proses)
+- Lakoh Sport dan JBSN Kelantan: billboard
+
 ## Soalan biasa
 - Berapa harga signboard? Ikut ukuran, bahan, jenis lampu dan ketinggian pemasangan. Beri ukuran dan lokasi di WhatsApp untuk sebut harga.
 - Kawasan mana yang Sohho pergi? Kami di Ketereh dan bergerak ke Kota Bharu, Machang, Tanah Merah dan semua jajahan Kelantan, serta Terengganu dan Pahang.
 - Perlu lesen untuk pasang signboard? Biasanya ya. Lesen papan tanda dikeluarkan oleh majlis tempatan dan syaratnya berbeza ikut kawasan, termasuk syarat tulisan Jawi. Semak dengan majlis awak sebelum design dimuktamadkan.
+- Bahan apa yang digunakan? Ikut jenis signboard. Kami guna colorbond, ceiling panel, ACP dan PVC board, dengan huruf LED atau sticker UV. Lightbox guna frame, poly dan sticker UV, manakala billboard guna frame, colorbond dan kain banner tebal.
 - Belum ada logo atau design, boleh? Boleh mula dengan nama kedai sahaja. Cuba nama awak pada signboard di atas, kemudian hantar pilihan tu di WhatsApp untuk dibincangkan.
 
 ## Pautan
 - [Laman utama](https://dynopos.github.io/Sohho-Signboard/)
 - [Kawasan servis](https://dynopos.github.io/Sohho-Signboard/#kawasan)
 - [Minta sebut harga](https://dynopos.github.io/Sohho-Signboard/#order)
-
-Nota: gambar dalam galeri ialah gambar contoh sementara, bukan projek Sohho.
