@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dynopos.github.io/Sohho-Signboard/sitemap.xml
+Sitemap: https://signboardkelantan.my/sitemap.xml

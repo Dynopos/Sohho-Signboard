@@ -34,6 +34,6 @@ Sohho Signboard ialah servis signboard SOHHO Advertising & Engineering, beropera
 - Belum ada logo atau design, boleh? Boleh mula dengan nama kedai sahaja. Cuba nama awak pada signboard di atas, kemudian hantar pilihan tu di WhatsApp untuk dibincangkan.
 
 ## Pautan
-- [Laman utama](https://dynopos.github.io/Sohho-Signboard/)
-- [Kawasan servis](https://dynopos.github.io/Sohho-Signboard/#kawasan)
-- [Minta sebut harga](https://dynopos.github.io/Sohho-Signboard/#order)
+- [Laman utama](https://signboardkelantan.my/)
+- [Kawasan servis](https://signboardkelantan.my/#kawasan)
+- [Minta sebut harga](https://signboardkelantan.my/#order)
