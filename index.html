@@ -103,8 +103,21 @@ header .btn{min-height:46px;font-size:17px;padding:6px 18px;box-shadow:0 3px 0 v
 .tape span{margin-right:52px}
 @keyframes run{to{transform:translateX(-50%)}}
 
+/* deretan kedai */
+#pilihan{background:var(--red);--from:var(--yel);color:var(--white)}
+.lots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;margin-top:44px}
+.lot{position:relative;display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:8px 8px 20px 20px;background:var(--white);color:var(--ink);padding:21px 0 16px;text-align:center;text-decoration:none;box-shadow:0 7px 0 var(--deep);transition:transform .2s}
+.lot:hover{transform:translateY(-5px)}
+.lot::before{content:"";position:absolute;z-index:1;left:-10px;right:-10px;top:-12px;height:36px;border:3px solid var(--ink);border-radius:8px 8px 16px 16px;background:repeating-linear-gradient(90deg,var(--yel) 0 22px,var(--white) 22px 44px)}
+.tukar{display:block;position:relative;overflow:hidden;aspect-ratio:4/3;border-bottom:3px solid var(--ink);margin-bottom:14px}
+.lot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lot b{font:400 24px/1.1 var(--big);padding:0 10px}
+.lot small{font-size:15px;line-height:1.35;margin-top:5px;padding:0 10px}
+.kosong{background:var(--yel);justify-content:center;align-items:center;gap:18px;padding:44px 12px 20px}
+.kosong strong{font:400 clamp(27px,3vw,38px)/1.05 var(--big);text-wrap:balance}
+
 /* pick */
-#jenis{overflow-x:clip;background:var(--cream);--from:var(--yel)}
+#jenis{overflow-x:clip;background:var(--cream);--from:var(--red)}
 .deck{position:relative;height:340px;margin-top:34px}
 .card{position:absolute;left:50%;top:10px;width:min(68vw,400px);margin-left:calc(min(68vw,400px)/-2);aspect-ratio:4/3;border:3px solid var(--ink);border-radius:30px;padding:10px;background:var(--white);box-shadow:0 8px 0 var(--ink);transition:transform .45s cubic-bezier(.3,1.3,.5,1),opacity .3s}
 .card svg{width:100%;height:100%;border-radius:18px;display:block}
@@ -207,7 +220,7 @@ footer h3{color:var(--yel);margin-bottom:10px}
 #fab svg{width:32px;height:32px}
 
 @media(max-width:1000px){nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--white);border-bottom:3px solid var(--ink);padding:30px 16px 16px}nav.on{display:flex}#menu{display:block}header .btn{display:none}}
-@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{display:contents}.hero .head{order:0;text-align:center}.hero .lead{margin-inline:auto!important}.hero .try{order:2;margin-bottom:40px;z-index:4}.hero .scene{order:1;margin-bottom:-22px}.pads{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:minmax(0,1fr)}.deck{height:270px}.arr{top:86px;width:52px;height:52px;padding:11px}.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pol{padding:9px 9px 13px}.pol b{font-size:17px}.blooms button{width:132px;height:132px}.blooms span{font-size:18px;padding:0 20px}}
+@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.hero .txt{display:contents}.hero .head{order:0;text-align:center}.hero .lead{margin-inline:auto!important}.hero .try{order:2;margin-bottom:40px;z-index:4}.hero .scene{order:1;margin-bottom:-22px}.pads{grid-template-columns:minmax(0,1fr)}footer .in{grid-template-columns:minmax(0,1fr)}.deck{height:270px}.arr{top:86px;width:52px;height:52px;padding:11px}.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.lots{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}.lot b{font-size:20px}.kosong .btn{font-size:17px;padding:8px 14px;white-space:nowrap}.kosong .btn svg{display:none}.pol{padding:9px 9px 13px}.pol b{font-size:17px}.blooms button{width:132px;height:132px}.blooms span{font-size:18px;padding:0 20px}}
 @media(min-width:821px){.blooms{gap:14px 8px}.blooms button{width:118px;height:118px}.blooms span{font-size:16px;padding:0 18px}}
 @media(max-width:560px){.blooms{gap:8px;max-width:340px;margin-inline:auto}.blooms button{width:106px;height:106px}.blooms span{font-size:15px;padding:0 18px}}
 @media(max-width:440px){.duo{grid-template-columns:minmax(0,1fr)}}
@@ -271,6 +284,11 @@ footer h3{color:var(--yel);margin-bottom:10px}
   </svg>
 </div></section>
 <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band" id="pilihan"><div class="in">
+  <div class="mid"><span class="pen">tengok siapa dah pasang</span><h2>Kedai-kedai besar ni semua pilih kami</h2></div>
+  <div class="lots" id="lots"><button class="lot" data-k="lightbox" data-i="15"><span class="tukar"><img src="assets/projek/lightbox-16.webp" alt="Signboard Nasken Coffee oleh Sohho" loading="lazy" width="1000" height="750"></span><b>Nasken Coffee</b><small>Lightbox dan huruf LED</small></button><button class="lot" data-k="billboard" data-i="14"><span class="tukar"><img src="assets/projek/billboard-15.webp" alt="Signboard Factory Mobile oleh Sohho" loading="lazy" width="1000" height="750"></span><b>Factory Mobile</b><small>Jelawat dan Kuala Nerus</small></button><button class="lot" data-k="led" data-i="19"><span class="tukar"><img src="assets/projek/led-20.webp" alt="Signboard KB Brewster oleh Sohho" loading="lazy" width="1000" height="750"></span><b>KB Brewster</b><small>Huruf LED di bangunan</small></button><button class="lot" data-k="timbul" data-i="27"><span class="tukar"><img src="assets/projek/timbul-28.webp" alt="Signboard Unifi oleh Sohho" loading="lazy" width="1000" height="750"></span><b>Unifi</b><small>Huruf timbul dan lightbox</small></button><button class="lot" data-k="jalan" data-i="8"><span class="tukar"><img src="assets/projek/jalan-9.webp" alt="Signboard KPJ oleh Sohho" loading="lazy" width="1000" height="750"></span><b>KPJ</b><small>Papan arah hospital</small></button><button class="lot" data-k="kedai" data-i="5"><span class="tukar"><img src="assets/projek/kedai-6.webp" alt="Signboard Bateri Hub oleh Sohho" loading="lazy" width="1000" height="750"></span><b>Bateri Hub</b><small>Tanah Merah hingga Terengganu</small></button><button class="lot" data-k="billboard" data-i="19"><span class="tukar"><img src="assets/projek/billboard-20.webp" alt="Signboard Ayam Gepuk AG oleh Sohho" loading="lazy" width="1000" height="750"></span><b>Ayam Gepuk AG</b><small>Gua Musang, Dungun, Tok Bali</small></button><a class="lot kosong" data-wa="Hi Sohho, saya nak signboard untuk kedai saya. Boleh saya tahu harganya?"><strong>Anda bila lagi?</strong><span class="btn w"><svg><use href="#wa"/></svg>Tanya harga</span></a></div>
+</div></section>
 
 <section class="band mid" id="jenis"><div class="in">
   <span class="pen">pilih je</span><h2 class="sticker">Signboard idaman</h2>
@@ -414,7 +432,21 @@ $('blooms').innerHTML=Object.entries(G).map(([k,[t,c]])=>`<button data-f="${k}">
 function ideas(){$('blooms').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==cat));$('pics').innerHTML=G[cat][2].map(([t,m],i)=>`<button class="pol" data-i="${i}"><img src="assets/projek/${cat}-${i+1}.webp" alt="Signboard${jenis()&&' '+jenis()} ${esc(t)}: ${m}" loading="lazy" width="1000" height="750"><b>${esc(t)}</b><small>${m}</small></button>`).join('');const n=G[cat][2].length-12;$('pics').classList.toggle('ringkas',n>3);$('lagi').hidden=n<4;$('lagi').firstChild.textContent=`Tengok lagi ${n} projek`}
 $('lagi').onclick=()=>{$('pics').classList.remove('ringkas');$('lagi').hidden=true;$('pics').children[12].focus({preventScroll:true})};
 $('blooms').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.f;ideas()}};
-$('pics').onclick=e=>{const b=e.target.closest('.pol');if(!b)return;const i=+b.dataset.i,[t,m]=G[cat][2][i];$('dimg').src=`assets/projek/${cat}-${i+1}.webp`;$('dimg').alt=`${t}: ${m}`;$('dwa').href=wa(`Hi Sohho, saya nak signboard${jenis()&&' '+jenis()} macam projek "${t}" (${m}) dalam website. Boleh saya tahu harganya?`);$('dlg').showModal()};
+const buka=(k,i)=>{const [t,m]=G[k][2][i];$('dimg').src=`assets/projek/${k}-${i+1}.webp`;$('dimg').alt=`${t}: ${m}`;$('dwa').href=wa(`Hi Sohho, saya nak signboard${jenis()&&' '+jenis()} macam projek "${t}" (${m}) dalam website. Boleh saya tahu harganya?`);$('dlg').showModal()};
+$('pics').onclick=e=>{const b=e.target.closest('.pol');if(b)buka(cat,+b.dataset.i)};
+/* deretan kedai: satu kedai tukar gambar setiap 1.1 saat, bergilir-gilir */
+const lots=[...$('lots').querySelectorAll('button')].map(b=>{const n=b.querySelector('b').textContent,k0=b.dataset.k,i0=+b.dataset.i,f=[];
+  for(const k in G)G[k][2].forEach(([t],i)=>{if(t.startsWith(n)&&!(k==k0&&i==i0))f.push([`assets/projek/${k}-${i+1}.webp`,k,i])});
+  if(n=='KPJ')f.push(['assets/pilihan/kpj-2.webp',k0,i0],['assets/pilihan/kpj-3.webp',k0,i0]);
+  return{b,at:0,f:[[`assets/projek/${k0}-${i0+1}.webp`,k0,i0],...f]}});
+let giliran=0,nampak=false;
+async function tukar(l){const at=(l.at+1)%l.f.length,[src,k,i]=l.f[at],box=l.b.querySelector('.tukar'),old=box.querySelector('img'),im=new Image;im.alt=old.alt;im.src=src;
+  try{await im.decode()}catch{return}
+  l.at=at;box.append(im);l.b.dataset.k=k;l.b.dataset.i=i;const o={duration:550,easing:'cubic-bezier(.3,1.2,.5,1)',fill:'both'};
+  old.animate([{transform:'none'},{transform:'translateX(-101%)'}],o);im.animate([{transform:'translateX(101%)'},{transform:'none'}],o).onfinish=()=>old.remove()}
+new IntersectionObserver(e=>nampak=e[0].isIntersecting).observe($('lots'));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!nampak||document.hidden||$('dlg').open)return;const l=lots[giliran=(giliran+3)%7];if(!l.b.matches(':hover,:focus-visible'))tukar(l)},1100);
+$('lots').onclick=e=>{const b=e.target.closest('button');if(b)buka(b.dataset.k,+b.dataset.i)};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 
 $('fk').innerHTML=[...P.map(p=>p[0]),'Belum pasti'].map(t=>`<option>${t}</option>`).join('');
