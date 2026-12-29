@@ -140,6 +140,7 @@ header .btn{min-height:46px;font-size:17px;padding:6px 18px;box-shadow:0 3px 0 v
 .blooms svg{position:absolute;inset:0;width:100%;height:100%}
 .blooms span{position:relative;font:400 19px/1.05 var(--big);color:var(--white);display:block;padding:0 22px}
 .blooms button[aria-pressed=true] path{stroke:var(--ink);stroke-width:4}
+@media(max-width:560px){.blooms{gap:8px;max-width:340px;margin-inline:auto}.blooms button{width:106px;height:106px}.blooms span{font-size:15px;padding:0 12px}}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .pol{display:flex;flex-direction:column;justify-content:flex-start;border:0;background:var(--white);padding:14px 14px 18px;box-shadow:0 5px 0 #a97f00;text-align:left;transition:transform .2s}
 .pol:nth-child(odd){transform:rotate(-1.4deg)}.pol:nth-child(even){transform:rotate(1.2deg)}
@@ -393,19 +394,20 @@ let sx=0;$('deck').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{pas
 $('env').onclick=()=>{const o=$('paper').hidden;$('paper').hidden=!o;$('env').setAttribute('aria-expanded',o);$('hint').hidden=o};
 
 /* projek: assets/projek/<kunci>-<nombor>.webp ikut susunan. [nama, bahan dan tempat] */
-const G={timbul:['Huruf timbul','#2f7f2b',[['Butik Seri Ayu','Ceiling panel dan PVC board, Jerteh'],['Mylittle Muslim dan Keedsflix','Ceiling panel dan PVC board, Kota Bharu'],['Factory Mobile','Huruf box up atas PVC board'],['AZM Concrete Industries','Huruf PVC board luar'],['Wellness Hub','Huruf timbul di bangunan, Kuala Krai'],['Suzy Gold & Jewellery','Ceiling panel dan PVC board']]],
- led:['LED','#e8242b',[['Ayam Gepuk AG','Ceiling panel dan huruf LED'],['Suzy Gold & Jewellery','PVC board dengan LED backlight'],['Unifi','Huruf 3D LED atas ACP']]],
- lightbox:['Lightbox','#1673b8',[['Farmasi Arda','Lightbox di bumbung, Chabang Empat'],['Farmasi Arda','Lightbox bertiang, Chabang Empat']]],
+const G={led:['LED','#e8242b',[['Yaskin Haji dan Umrah','Huruf LED, Tunjong, Kota Bharu'],['Suzy Gold & Jewellery','PVC board dengan LED backlight'],['Rayhar Travels','Huruf LED kuning, siap di bengkel'],['Ayam Gepuk AG','Ceiling panel dan huruf LED'],['Nasken Coffee','Huruf LED, Pasir Tumboh'],['Mr. Abu Dobi','Huruf LED'],['KB Brewster dan Mekyam','Huruf dan logo LED'],['Kafe Jiwa','Huruf LED'],['Unifi','Huruf 3D LED atas ACP']]],
+ timbul:['Huruf timbul','#2f7f2b',[['Butik Seri Ayu','Ceiling panel dan PVC board, Jerteh'],['Mylittle Muslim dan Keedsflix','Ceiling panel dan PVC board, Kota Bharu'],['Factory Mobile','Huruf box up atas PVC board'],['AZM Concrete Industries','Huruf PVC board luar'],['Wellness Hub','Huruf timbul di bangunan, Kuala Krai'],['Suzy Gold & Jewellery','Ceiling panel dan PVC board'],['NC Nasi Lemak','Huruf timbul besar di restoran'],['Gear Man Auto Garage','Huruf timbul untuk bengkel kereta'],['Farmasi Ha Nazen','Huruf timbul, Kota Bharu']]],
+ lightbox:['Lightbox','#1673b8',[['Farmasi Arda','Lightbox di bumbung, Chabang Empat'],['Farmasi Arda','Lightbox bertiang, Chabang Empat'],['Klinik Pergigian DentSmile','Lightbox melengkung ikut bangunan']]],
  billboard:['Billboard','#8a4b00',[['Lakoh Sport','Frame, colorbond dan kain banner tebal'],['JBSN Kelantan','Billboard menegak di dinding bangunan']]],
  colorbond:['Colorbond','#6a3bb0',[['Taska Ceria Cerdas','Colorbond dan sticker UV, Kota Bharu'],['DNQ Decor','Colorbond dan sticker UV, Kota Bharu']]],
- dalaman:['Dalam pejabat','#0b7285',[['Wellness Hub','Jata dan huruf PVC board, Kuala Krai'],['Wellness Hub','Huruf PVC board pada dinding, Kuala Krai'],['Kerja pemasangan','Pasukan Sohho di Wellness Hub, Kuala Krai']]]};
-let cat='timbul';
-const jenis=()=>cat=='dalaman'?'dalam pejabat':G[cat][0].toLowerCase();
+ dalaman:['Dalam pejabat','#0b7285',[['Wellness Hub','Jata dan huruf PVC board, Kuala Krai'],['Wellness Hub','Huruf PVC board pada dinding, Kuala Krai']]],
+ pasang:['Kerja pasang','#b3401a',[['Suzy Gold & Jewellery','Signboard siap diangkat ke atas kedai'],['Sahabat Ar Rahnu','Pasukan Sohho memasang, Pasir Tumboh'],['Wellness Hub','Pasang jata dan huruf, Kuala Krai']]]};
+let cat='led';
+const jenis=()=>({led:'LED',pasang:''})[cat]??G[cat][0].toLowerCase();
 const petals=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,b=a+Math.PI/4,r=50;return `${i?'':`M${70+r*Math.cos(a)} ${70+r*Math.sin(a)}`}A21 21 0 0 1 ${70+r*Math.cos(b)} ${70+r*Math.sin(b)}`}).join('')+'z';
 $('blooms').innerHTML=Object.entries(G).map(([k,[t,c]])=>`<button data-f="${k}"><svg viewBox="0 0 140 140" aria-hidden="true"><path d="${petals}" fill="${c}"/></svg><span>${t}</span></button>`).join('');
-function ideas(){$('blooms').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==cat));$('pics').innerHTML=G[cat][2].map(([t,m],i)=>`<button class="pol" data-i="${i}"><img src="assets/projek/${cat}-${i+1}.webp" alt="Signboard ${jenis()} ${esc(t)}: ${m}" loading="lazy" width="1000" height="750"><b>${esc(t)}</b><small>${m}</small></button>`).join('')}
+function ideas(){$('blooms').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==cat));$('pics').innerHTML=G[cat][2].map(([t,m],i)=>`<button class="pol" data-i="${i}"><img src="assets/projek/${cat}-${i+1}.webp" alt="Signboard${jenis()&&' '+jenis()} ${esc(t)}: ${m}" loading="lazy" width="1000" height="750"><b>${esc(t)}</b><small>${m}</small></button>`).join('')}
 $('blooms').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.f;ideas()}};
-$('pics').onclick=e=>{const b=e.target.closest('.pol');if(!b)return;const i=+b.dataset.i,[t,m]=G[cat][2][i];$('dimg').src=`assets/projek/${cat}-${i+1}.webp`;$('dimg').alt=`${t}: ${m}`;$('dwa').href=wa(`Hi Sohho, saya nak signboard ${jenis()} macam projek "${t}" (${m}) dalam website. Boleh saya tahu harganya?`);$('dlg').showModal()};
+$('pics').onclick=e=>{const b=e.target.closest('.pol');if(!b)return;const i=+b.dataset.i,[t,m]=G[cat][2][i];$('dimg').src=`assets/projek/${cat}-${i+1}.webp`;$('dimg').alt=`${t}: ${m}`;$('dwa').href=wa(`Hi Sohho, saya nak signboard${jenis()&&' '+jenis()} macam projek "${t}" (${m}) dalam website. Boleh saya tahu harganya?`);$('dlg').showModal()};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 
 $('fk').innerHTML=[...P.map(p=>p[0]),'Belum pasti'].map(t=>`<option>${t}</option>`).join('');
