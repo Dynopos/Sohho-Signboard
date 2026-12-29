@@ -77,6 +77,13 @@ Nasken Coffee, Factory Mobile, KB Brewster, Unifi, KPJ, Bateri Hub, Ayam Gepuk A
 - Ayam Gepuk AG, Tok Bali: logo berlampu
 - Tropika Coffee, Mee Tarik Rasa Asli: huruf LED
 - Kopi Saigon, Lankas, D'Yana: papan nama, huruf timbul dan billboard
+- Rovers Hotel, Kubang Kerian: lightbox luar, huruf timbul di lobi dan kaunter
+- El Baramica Café: lightbox bulat
+- Farmasi Pro, Pasir Tumboh: lightbox kedai
+- Klinik Pergigian DentSmile, Jerteh: huruf timbul
+- Nisar Trading, Jerteh: billboard panjang
+- Ayam Gepuk Pasundan, Kota Bharu: huruf timbul
+- Kolej Teknologi Darulnaim: sticker cermin besar
 - D'Apple Fried Chicken, Jeli; Klinik Medifamilia; Maxis, Pasir Mas: papan nama kedai
 - Suzy Gold & Jewellery: PVC board dengan LED backlight
 - Farmasi Ehsan, Tumpat: huruf timbul berlampu (video proses)
